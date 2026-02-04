@@ -1,21 +1,27 @@
-// js/saveSelections.js
-
 document.addEventListener('DOMContentLoaded', () => {
-    const radioButtons = document.querySelectorAll('input[type="radio"]');
+    const selectableInputs = document.querySelectorAll('input[type="radio"], input[type="date"]');
 
-    radioButtons.forEach(radio => {
-        radio.addEventListener('change', (event) => {
-            const category = event.target.name;
+    selectableInputs.forEach(input => {
+        const category = input.name;
+        if (!category) {
+            console.warn('Input found without a "name" attribute. It will not be saved:', input);
+            return; 
+        }
+
+        input.addEventListener('change', (event) => {
             const value = event.target.value;
 
             localStorage.setItem(category, value);
             console.log(`Saved selection: ${category} = ${value}`);
         });
 
-        const category = radio.name;
         const savedValue = localStorage.getItem(category);
-        if (savedValue && radio.value === savedValue) {
-            radio.checked = true;
+        if (savedValue) {
+            if (input.type === 'radio' && input.value === savedValue) {
+                input.checked = true;
+            } else if (input.type === 'date') {
+                input.value = savedValue;
+            }
         }
     });
 });

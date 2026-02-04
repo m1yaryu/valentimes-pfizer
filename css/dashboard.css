@@ -1,0 +1,104 @@
+body {
+    text-align: center;
+    margin: 0; 
+    padding: 30px; 
+    font-family: "Courier New", Courier, monospace; 
+    background-color: #fff5e4; 
+    color: #ff9494; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    box-sizing: border-box; 
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+    background-color: #ffffff; 
+    padding: 30px;
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(255, 148, 148, 0.4); 
+    text-align: center;
+    margin: 20px; 
+}
+
+h1 {
+    font-size: 45px; 
+    color: #ff9494; 
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+ul {
+    list-style: none; 
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+li {
+    background-color: #ffe3e1; 
+    margin-bottom: 12px;
+    padding: 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+    border: 1px solid #ffc8c8; 
+    box-shadow: 0 2px 5px rgba(255, 148, 148, 0.2); 
+    color: #e67373; 
+}
+
+li strong {
+    color: #c04040; 
+    margin-right: 15px;
+    flex-shrink: 0; 
+}
+
+li span {
+    font-weight: bold;
+    color: #6a0000; 
+    flex-grow: 1;
+    text-align: right;
+}
+
+
+li.no-selections {
+    background-color: #f7d4d4;
+    color: #c04040;
+    font-style: italic;
+    border: 1px dashed #ff9494;
+}
+
+
+.message {
+    margin-top: 35px;
+    font-size: 1.15em;
+    color: #e67373; 
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+.button {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+    font-family: "Courier New", Courier, monospace;
+    margin-bottom: 20px; 
+    background-color: #ffe3e1;
+    color: #e67373;
+    border-radius: 12px;
+    border: 2px solid #ffe3e1;
+    box-shadow: 1px 1px 2px #ff9494;
+    transition: 0.3s ease-in-out; 
+}
+
+.button:hover {
+    background-color: #ff9494;
+    color: #ffe3e1;
+    border: 2px solid #ff9494;
+    box-shadow: 1px 1px 2px #ffe3e1;
+}

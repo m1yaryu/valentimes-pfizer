@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Proposal Selections</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Proposal Selections!</h1>
+        <ul id="selections-list">
+        </ul>
+        <button class="button" onclick="clearAllSelections()">Clear All Selections</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectionsList = document.getElementById('selections-list');
+            let hasSelections = false;
+
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+
+                if (key && value) {
+                    const listItem = document.createElement('li');
+                    const displayKey = key.charAt(0).toUpperCase() + key.slice(1);
+                    listItem.innerHTML = `<strong>${displayKey}:</strong> <span>${value}</span>`;
+                    selectionsList.appendChild(listItem);
+                    hasSelections = true;
+                }
+            }
+
+            if (!hasSelections) {
+                const noSelectionsItem = document.createElement('li');
+                noSelectionsItem.textContent = "No selections found yet. Please go back and make some choices!";
+                selectionsList.appendChild(noSelectionsItem);
+            }
+        });
+
+        function clearAllSelections() {
+            if (confirm("Are you sure you want to clear all saved selections for your proposal?")) {
+                localStorage.clear(); 
+                alert("All selections have been cleared!");
+                location.reload(); 
+            }
+        }
+    </script>
+</body>
+</html>
